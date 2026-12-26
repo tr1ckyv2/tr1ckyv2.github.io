@@ -456,6 +456,16 @@ footer a{white-space:nowrap}
     "language": "C",
     "fork": true,
     "stars": 4
+  },
+  {
+    "repo": "ai-wa-api",
+    "title": "ai-wa-api",
+    "category": "ai",
+    "tr": "Bilgisayarında çalışan bir dil modeliyle metin ve görsellere yanıt veren WhatsApp asistanı.",
+    "en": "A WhatsApp assistant that replies to text and images using a language model running on your computer.",
+    "language": "JavaScript",
+    "fork": false,
+    "stars": 0
   }
 ];
 
@@ -466,13 +476,13 @@ const copy = {
  bio:'21 yaşındayım, Yamaha XJ6 sürüyorum. Hem motorumun hem de OnePlus 13’ümün bakımını, tamirini ve modifikasyonlarını kendim yapıyorum.',
  garage:'Pişt… Garaja gel',pet:'Kediyi sev',lamps:'Yamaha XJ6 farları',on:'Farları aç',off:'Farları kapat',pause:'Animasyonları duraklat',resume:'Animasyonları oynat',
  devices:'Cihazlarım',original:'Fork’ları gizle',empty:'Bu aramayla eşleşen proje yok.',reset:'Filtreleri temizle',search:'Proje veya dil ara',count:'proje',lang:'Dil seç',menu:'Menü',title:'Android Projeleri',description:'Ahmet’in OnePlus cihazlar için Android çekirdeklerini, sistem modüllerini ve açık kaynak araçlarını keşfet.',
- cats:{all:'Tümü',k:'Çekirdek',m:'Modüller'}},
+ cats:{all:'Tümü',k:'Çekirdek',m:'Modüller',ai:'Yapay zekâ'}},
  en:{
  home:'Home',projects:'Projects',about:'About me',hello:'Hello, I’m Ahmet',intro:'I develop Android kernels and open-source system modules for OnePlus devices.',explore:'Explore projects',featured:'Featured projects',all:'All projects',
  bio:'I’m 21 and ride a Yamaha XJ6. I do my own maintenance, repairs and mods on both my bike and my OnePlus 13.',
  garage:'Psst… Visit the garage',pet:'Pet the cat',lamps:'Yamaha XJ6 lights',on:'Turn lights on',off:'Turn lights off',pause:'Pause animations',resume:'Play animations',
  devices:'My devices',original:'Hide forks',empty:'No projects match your search.',reset:'Clear filters',search:'Search projects or languages',count:'projects',lang:'Select language',menu:'Menu',title:'Android Projects',description:'Explore Ahmet’s Android kernels, system modules and open-source tools for OnePlus devices.',
- cats:{all:'All',k:'Kernels',m:'Modules'}}
+ cats:{all:'All',k:'Kernels',m:'Modules',ai:'AI'}}
 };
 let lang='en', filter='all';
 try { if(localStorage.getItem('locale')==='tr')lang='tr' }catch{}
@@ -497,6 +507,24 @@ const palette={
  h:'#86efac',H:'#c1ffcd',i:'#46c87d',I:'#16784b',s:'#9996b8',S:'#555173',q:'#252635'
 };
 const drawings={
+ chat:[
+ '....HHHHHHHHHHHH....',
+ '..HHhhhhhhhhhhhhHH..',
+ '.Hhhhhhhhhhhhhhhhhi.',
+ '.Hhhhhhhhhhhhhhhhhi.',
+ 'Hhhhhhhhhhhhhhhhhhhi',
+ 'Hhhhqqhhhqqhhhqqhhhi',
+ 'Hhhhqqhhhqqhhhqqhhhi',
+ 'Hhhhhhhhhhhhhhhhhhhi',
+ 'Hhhhhhhhhhhhhhhhhhhi',
+ '.hhhhhhhhhhhhhhhhii.',
+ '.ihhhhhhhhhhhhhhiii.',
+ '..ihhhhhhhhhhhiiii..',
+ '...ihhhhiiiiiiiii...',
+ '...ihhhi............',
+ '..ihhi..............',
+ '..ii................'],
+
  layers:[
  '.........PP.........',
  '.......PPwwPP.......',
@@ -585,7 +613,7 @@ function art(id){
 const icon = id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const hues={Java:'#ff994c',JavaScript:'#f4db51',Python:'#5097d6',Rust:'#edaa82',C:'#a7aabc','C++':'#ef7899',Makefile:'#659b43'};
 function card(p){
- const sprite=p.repo==='coloriser17'?'paint':({m:'layers',k:'android',d:'phone',t:'tool'})[p.category];
+ const sprite=p.repo==='coloriser17'?'paint':({m:'layers',k:'android',d:'phone',t:'tool',ai:'chat'})[p.category];
  return `<a class="card" href="https://github.com/tr1ckyv2/${p.repo}" target="_blank" rel="noopener">
  <div class="top">${art(sprite)}<span class="stats">${p.stars?icon('star')+p.stars:''}${icon('github')}</span></div>
  <h3>${p.title}</h3><p>${p[lang]}</p>
